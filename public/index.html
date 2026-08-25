@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>RAUF Messenger</title>
+
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+  <!-- =========================
+       LOGIN / REGISTER
+  ========================== -->
+
+  <div id="authScreen" class="auth-screen">
+
+    <div class="auth-card">
+
+      <div class="logo">
+        R
+      </div>
+
+      <h1>RAUF Messenger</h1>
+
+      <p class="subtitle">
+        پیام‌رسان آنلاین
+      </p>
+
+      <div class="auth-tabs">
+
+        <button
+          id="loginTab"
+          class="active"
+        >
+          ورود
+        </button>
+
+        <button
+          id="registerTab"
+        >
+          ثبت‌نام
+        </button>
+
+      </div>
+
+      <input
+        id="displayName"
+        class="register-field"
+        type="text"
+        placeholder="نام نمایشی"
+      >
+
+      <input
+        id="username"
+        type="text"
+        placeholder="نام کاربری"
+        autocomplete="username"
+      >
+
+      <input
+        id="password"
+        type="password"
+        placeholder="رمز عبور"
+        autocomplete="current-password"
+      >
+
+      <button
+        id="authButton"
+        class="primary-button"
+      >
+        ورود
+      </button>
+
+      <div
+        id="authMessage"
+        class="auth-message"
+      ></div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       MAIN APP
+  ========================== -->
+
+  <div
+    id="app"
+    class="app hidden"
+  >
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+      <header class="sidebar-header">
+
+        <div class="my-profile">
+
+          <div
+            id="myAvatar"
+            class="avatar"
+          >
+            R
+          </div>
+
+          <div>
+
+            <strong id="myName">
+              RAUF
+            </strong>
+
+            <span>
+              حساب من
+            </span>
+
+          </div>
+
+        </div>
+
+        <button
+          id="logoutButton"
+          class="logout-button"
+        >
+          خروج
+        </button>
+
+      </header>
+
+
+      <!-- SEARCH -->
+
+      <div class="search-area">
+
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="🔎 جستجوی کاربران..."
+        >
+
+      </div>
+
+
+      <!-- USERS -->
+
+      <div
+        id="usersList"
+        class="users-list"
+      >
+
+      </div>
+
+    </aside>
+
+
+    <!-- CHAT -->
+
+    <main class="chat">
+
+      <header
+        id="chatHeader"
+        class="chat-header"
+      >
+
+        <div class="chat-empty">
+          یک کاربر را انتخاب کنید 💬
+        </div>
+
+      </header>
+
+
+      <!-- MESSAGES -->
+
+      <section
+        id="messages"
+        class="messages"
+      >
+
+      </section>
+
+
+      <!-- TYPING -->
+
+      <div
+        id="typingIndicator"
+        class="typing-indicator"
+      ></div>
+
+
+      <!-- MESSAGE INPUT -->
+
+      <form
+        id="messageForm"
+        class="message-form"
+      >
+
+        <input
+          id="messageInput"
+          type="text"
+          placeholder="پیام..."
+          autocomplete="off"
+        >
+
+        <button
+          type="submit"
+          class="send-button"
+        >
+          ➤
+        </button>
+
+      </form>
+
+    </main>
+
+  </div>
+
+
+  <!-- SOCKET.IO -->
+
+  <script src="/socket.io/socket.io.js"></script>
+
+  <!-- APP -->
+
+  <script src="/app.js"></script>
+
+</body>
+</html>
